@@ -28,11 +28,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.pshashank.hiltimpl.dataClasses.User
+import com.pshashank.hiltimpl.screens.userList.LoginViewModel
+import com.pshashank.hiltimpl.screens.userList.UiState
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LoginScreen(
-    viewModel: UserViewModel = hiltViewModel()
+    viewModel: LoginViewModel = hiltViewModel()
 ) {
     val uiState = viewModel.users.observeAsState(UiState.Loading)
 
@@ -65,10 +67,8 @@ fun LoginScreen(
                 }
 
                 is UiState.Success -> {
-                    UserList(
-                        users = state.data,
-                        onDelete = { id -> viewModel.deleteUser(id) },
-                        getUsers = { viewModel.getUsers() }
+                    LoginBox(
+                        login = { username: String, password: String -> viewModel.loginUser(username, password) }
                     )
                 }
             }
@@ -77,50 +77,12 @@ fun LoginScreen(
 }
 
 @Composable
-fun UserList(users: List<User>, onDelete: (Int) -> Unit, getUsers: () -> Unit) {
-    if (users.isEmpty()) {
-        Button(onClick = getUsers
-        ) { Text("Retry")}
-        return
+fun LoginBox( login: (String, String) -> Unit) {
+    val username: String = "emilys"
+    val password: String = "emilyspass"
+
+    Button(onClick = { login(username, password) }) {
+        Text("Login")
     }
-    LazyColumn(
-        modifier = Modifier.fillMaxWidth(),
-        contentPadding = PaddingValues(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-        items(users) { user ->
-            UserItem(user= user, onDelete = { onDelete(user.id) })
-        }
-    }
-}
 
-
-@Composable
-fun UserItem(user: User, onDelete: (Int) -> Unit) {
-    Card(
-        modifier = Modifier
-            .fillMaxWidth(),
-        elevation = CardDefaults.cardElevation(4.dp),
-        shape = RoundedCornerShape(12.dp)
-    ) {
-        Row(
-            modifier = Modifier.fillMaxWidth().align(Alignment.CenterHorizontally),
-            Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-
-        ) {
-
-            Column(modifier = Modifier.padding(16.dp)) {
-                Text(text = user.firstName, style = MaterialTheme.typography.titleMedium)
-                Spacer(modifier = Modifier.height(4.dp))
-                Text(text = user.email, style = MaterialTheme.typography.bodyMedium)
-            }
-
-            Button(onClick = {
-                onDelete(user.id)
-            }) {
-                Text("Delete")
-            }
-        }
-    }
 }

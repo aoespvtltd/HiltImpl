@@ -10,7 +10,7 @@ interface UserRepository {
     suspend fun getUserById(id: Int): Result<User>
     suspend fun saveUser(user: User): Result<Unit>
 
-    suspend fun loginUser(username: String, user: String) : Result<LoginResponse>
+    suspend fun loginUser(username: String, password: String) : Result<LoginResponse>
 }
 
 class UserRepositoryImpl @Inject constructor(
@@ -47,9 +47,9 @@ class UserRepositoryImpl @Inject constructor(
         }
     }
 
-    override suspend fun loginUser(username: String, user: String): Result<LoginResponse> {
+    override suspend fun loginUser(username: String, password: String): Result<LoginResponse> {
         return try {
-            val response = apiService.loginUser(user)
+            val response = apiService.loginUser(username, password)
             Result.Success(response)
         }catch (e: Exception){
             Result.Failure(e)
