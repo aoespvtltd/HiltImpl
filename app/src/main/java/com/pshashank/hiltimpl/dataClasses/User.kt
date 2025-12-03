@@ -2,34 +2,6 @@ package com.pshashank.hiltimpl.dataClasses
 
 
 data class User(
-//    val address: Address,
-//    val age: Int,
-//    val bank: Bank,
-//    val birthDate: String,
-//    val bloodGroup: String,
-//    val company: Company,
-//    val crypto: Crypto,
-//    val ein: String,
-//    val email: String,
-//    val eyeColor: String,
-//    val firstName: String,
-//    val gender: String,
-//    val hair: Hair,
-//    val height: Double,
-//    val id: Int,
-//    val image: String,
-//    val ip: String,
-//    val lastName: String,
-//    val macAddress: String,
-//    val maidenName: String,
-//    val password: String,
-//    val phone: String,
-//    val role: String,
-//    val ssn: String,
-//    val university: String,
-//    val userAgent: String,
-//    val username: String,
-//    val weight: Double
     val id: Int,
     val firstName: String,
     val email: String
@@ -38,3 +10,21 @@ data class User(
         return User(id= id, firstName = firstName, email = email)
     }
 }
+
+data class LoginRequest(
+    val username: String,
+    val password: String
+)
+
+
+data class LoginResponse(
+    val accessToken: String,
+    val email: String,
+    val firstName: String,
+    val gender: String,
+    val id: Int,
+    val image: String,
+    val lastName: String,
+    val refreshToken: String,
+    val username: String
+)

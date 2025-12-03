@@ -1,9 +1,11 @@
-package com.pshashank.hiltimpl.api
+package com.pshashank.hiltimpl.screens.userList
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.pshashank.hiltimpl.api.Result
+import com.pshashank.hiltimpl.api.UserRepository
 import com.pshashank.hiltimpl.dataClasses.User
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch

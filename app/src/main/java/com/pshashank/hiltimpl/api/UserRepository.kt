@@ -1,14 +1,16 @@
 package com.pshashank.hiltimpl.api
 
 //import com.pshashank.hiltimpl.dataClasses.User.toUser
+import com.pshashank.hiltimpl.dataClasses.LoginResponse
 import com.pshashank.hiltimpl.dataClasses.User
-import com.pshashank.hiltimpl.dataClasses.Users
 import javax.inject.Inject
 
 interface UserRepository {
     suspend fun getUsers(): Result<List<User>>
     suspend fun getUserById(id: Int): Result<User>
     suspend fun saveUser(user: User): Result<Unit>
+
+    suspend fun loginUser(username: String, user: String) : Result<LoginResponse>
 }
 
 class UserRepositoryImpl @Inject constructor(
@@ -41,6 +43,15 @@ class UserRepositoryImpl @Inject constructor(
             apiService.createUser(request)
             Result.Success(Unit)
         } catch (e: Exception) {
+            Result.Failure(e)
+        }
+    }
+
+    override suspend fun loginUser(username: String, user: String): Result<LoginResponse> {
+        return try {
+            val response = apiService.loginUser(user)
+            Result.Success(response)
+        }catch (e: Exception){
             Result.Failure(e)
         }
     }

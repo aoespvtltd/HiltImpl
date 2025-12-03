@@ -1,5 +1,7 @@
 package com.pshashank.hiltimpl.api
 
+import com.pshashank.hiltimpl.dataClasses.LoginRequest
+import com.pshashank.hiltimpl.dataClasses.LoginResponse
 import com.pshashank.hiltimpl.dataClasses.User
 import com.pshashank.hiltimpl.dataClasses.Users
 import retrofit2.http.Body
@@ -16,6 +18,8 @@ interface ApiService {
 
     @POST("users")
     suspend fun createUser(@Body user: UserRequest): Users
+    @POST("users/login")
+    suspend fun loginUser(user: LoginRequest): LoginResponse
 }
 
 data class UserRequest (
